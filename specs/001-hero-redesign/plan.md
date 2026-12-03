@@ -1,43 +1,46 @@
 # Implementation Plan: Portfolio Hero Redesign
 
-Derived from spec.md; preserves the approved decisions.
+Derived from spec.md; preserves the approved decisions. Revision 2.
 
 ## Approach
 
-1. **Fonts (DEC-01, NFR-02)**: extend the existing Google Fonts stylesheet link
-   in index.html with Space Grotesk (500/600/700); Inter unchanged.
-2. **Markup (FR-01..FR-06)**: rewrite the Hero.tsx title block: replace the
-   Typewriter block (DEC-04) with kicker + three-line lockup + sub + CTA row +
-   stats; add the live-session panel as a sibling (DEC-03). All new markup
-   carries `FR-xx` / `NFR-xx` marker comments for goldfish converge.
-3. **Styling (NFR-01, RSK-01/02)**: add hero-scoped classes in
-   src/styles/hero.css (or base.css if hero classes already live there):
-   display lockup with `letter-spacing: -0.04em`, accent span, kicker dot,
-   button pair, stats row, panel chrome; the accent stays the owner cyan
-   `#00F2FF` exactly once per element group (DEC-02); media query at 900px
-   hides the panel and stacks; muted text raised to #b6c2d4.
-4. **Copy (FR-03)**: sub-paragraph uses the existing positioning copy
-   (web & network security, Digilians scholarship, HackerOne/Bugcrowd);
-   stats carry provenance comments (RSK-04).
-5. **Test (AS1..AS5)**: add src/components/Hero.test.tsx asserting the
-   lockup lines, accent class, kicker, both CTAs (href), stats entries, and the
-   panel presence; marker comments included for converge evidence.
+1. **Backdrop asset (DEC-03, RSK-05)**: capture the live Argus Studio session
+   terminal (welcome showcase `.studio-shell` after Run session) with puppeteer
+   at 2x, save as `public/hero-backdrop.jpg` (JPEG q82, 106KB); render via an
+   `<img>` with explicit width/height inside an aria-hidden wrapper plus a
+   left-to-right dark scrim (gradient overlay) for legibility.
+2. **Hero markup (FR-01..FR-06)**: keep rev 1's kicker/lockup/sub/CTA copy
+   (DEC-01 display font and DEC-04 static lockup stay unchanged; DEC-02 keeps
+   the accent on the last line only and the cyan CTA);
+   replace the right portrait card and the live-session panel with the backdrop
+   layer; stats become a floating container pinned bottom-right on desktop
+   (static stacked row below the CTAs on <=900px); remove the unused image and
+   panel imports/markup; every element carries FR-xx markers.
+3. **About section (FR-07, DEC-05)**: add a portrait column to the existing
+   `about-grid` with the profile image (explicit dimensions preserved) and the
+   "Available for Work" badge; markup carries the FR-07 marker.
+4. **Styles (NFR-01..NFR-03)**: hero becomes full-bleed relative section with
+   the backdrop absolute layer; scrim gradient keeps left-side copy at AA
+   contrast on the actual backdrop; ceiling/stack at 900px; panel and
+   portrait-card hero rules removed; reduced-motion untouched (static layers).
+5. **Tests (AS1..AS9)**: Hero.test.tsx updated (panel assertions replaced by
+   backdrop assertions; stats/CTA/lockup kept); AboutSection.test.tsx added
+   asserting the portrait + badge markers (FR-07); SEC-01 href scan retained.
+6. **Goldfish gates**: check + handoff + converge must be green before commit;
+   converge evidence covers Hero.tsx, AboutSection.tsx, and both test files.
 
 ## Verification strategy
 
-- AS1..AS5 -> Hero.test.tsx (vitest + testing-library).
-- AS6 (NFR-01) -> puppeteer screenshots at 1440 and 390 widths from the local
-  preview build (manual visual check, recorded in the spec notes).
-- NFR-03 -> grep reduced-motion block still present in base.css.
-- NFR-04 -> the full local chain (prettier, eslint, tsc, vitest, build, knip,
-  jscpd) before push; CI mirrors it.
-- SEC-01/02 -> grep for secrets/external hosts in the new code; CV link exists
-  under public/.
+- AS1..AS7 -> vitest assertions in Hero.test.tsx + AboutSection.test.tsx.
+- NFR-01 -> puppeteer screenshots at 1440 and 390 widths, overflow probe.
+- NFR-03 -> static backdrop, no motion props; reduced-motion CSS untouched.
+- NFR-04 -> full local chain (prettier/eslint/tsc/vitest/build/knip/jscpd)
+  before push; CI mirrors it.
+- SEC-01/02 -> href scan test + local CV asset existence.
 
 ## Risks carried forward
 
-- RSK-01 acknowledged: rhythm verified by the two screenshot widths.
-- RSK-02 acknowledged: contrast value encoded in the style + testable class.
-- RSK-03 stays out of scope (no scrollytelling work).
-- RSK-04 stays acknowledged: provenance comments are part of the FR-05 marker
-  block in Hero.tsx.
+- RSK-01/02 acknowledged: screenshot verification + encoded contrast value.
+- RSK-03 stays out of scope.
+- RSK-04 acknowledged: provenance comments remain part of FR-05.
+- RSK-05 acknowledged: backdrop 106KB with explicit dimensions and scrim.

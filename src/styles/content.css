@@ -1055,3 +1055,31 @@ main.main-content > .content-section:not(:first-child) {
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;
 }
+
+/* About v2 (specs/001-hero-redesign rev 2): FR-07 portrait column (DEC-05) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-photo-wrap {
+  position: relative;
+  justify-self: center;
+  width: min(340px, 80vw);
+}
+
+.about-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  display: block;
+}
+
+@media (min-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr 340px;
+  }
+}

@@ -1,18 +1,28 @@
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
-import { profileImg } from "../assets";
 import { resumeLastUpdated } from "../data/portfolioData";
 
 /**
- * Above-the-fold hero with the MobileHackingLab-inspired anatomy
- * (design: specs/001-hero-redesign). Markers map to the traceability keys:
- * FR-01 lockup, FR-02 kicker, FR-03 positioning copy, FR-04 dual CTA,
- * FR-05 proof stats, FR-06 CSS-only live-session panel. SEC-02: the CV
- * download is the local generated asset.
+ * Above-the-fold hero, revision 2 of the MobileHackingLab-inspired anatomy
+ * (design: specs/001-hero-redesign rev 2). Markers map to the traceability
+ * keys: FR-01 lockup, FR-02 kicker, FR-03 positioning copy, FR-04 dual CTA,
+ * FR-05 floating proof stats, FR-06 full-bleed Argus Studio backdrop
+ * (DEC-03). SEC-02: the CV download is the local generated asset.
  */
 const Hero = () => {
   return (
     <header className="hero-section">
+      {/* FR-06: full-bleed Argus Studio run-session backdrop (DEC-03) - decorative and static (NFR-03) */}
+      <div className="hero-backdrop" aria-hidden="true">
+        <img
+          src={`${import.meta.env.BASE_URL}hero-backdrop.jpg`}
+          alt=""
+          width="1800"
+          height="860"
+          fetchPriority="high"
+        />
+        <span className="hero-scrim" />
+      </div>
       <div className="hero-content">
         <m.div
           className="hero-text"
@@ -53,66 +63,27 @@ const Hero = () => {
               Download CV
             </a>
           </div>
-          {/* FR-05: proof stats - provenance: 1,330h = Digilians diploma; 21 = registered Argus tools; 4+ = HCIA-Datacom, NSE 4, eJPT, ECIH */}
-          <div className="hero-stats" aria-label="Proof numbers">
-            <div className="hero-stat">
-              <span className="hero-stat-num">1,330h</span>
-              <span className="hero-stat-lbl">Structured training</span>
-            </div>
-            <div className="hero-stat">
-              <span className="hero-stat-num">21</span>
-              <span className="hero-stat-lbl">Tools shipped</span>
-            </div>
-            <div className="hero-stat">
-              <span className="hero-stat-num">4+</span>
-              <span className="hero-stat-lbl">Certs verified</span>
-            </div>
-          </div>
           <p className="cv-updated-note">CV updated: {resumeLastUpdated}</p>
         </m.div>
+        {/* FR-05: proof stats - floating bottom-right on desktop, stacked on mobile - provenance: 1,330h = Digilians diploma; 21 = registered Argus tools; 4+ = HCIA-Datacom, NSE 4, eJPT, ECIH */}
         <m.div
-          className="hero-image-wrapper-container"
-          initial={{ scale: 0.92 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          className="hero-stats"
+          aria-label="Proof numbers"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
         >
-          <div className="hero-image-wrapper">
-            <img
-              src={profileImg}
-              alt="Philopater Shenouda (PhilopaterSh) - Junior Penetration Tester"
-              className="hero-image"
-              width="900"
-              height="1260"
-              decoding="async"
-              fetchPriority="high"
-            />
+          <div className="hero-stat">
+            <span className="hero-stat-num">1,330h</span>
+            <span className="hero-stat-lbl">Structured training</span>
           </div>
-          <div className="status-badge">Available for Work</div>
-          {/* FR-06: CSS-only live-session panel echoing the Argus Studio UI (DEC-03) */}
-          <div className="hero-live-panel" aria-hidden="true">
-            <div className="hero-panel-bar">
-              <i />
-              <i />
-              <i />
-              engagement - live session
-            </div>
-            <div className="hero-panel-body">
-              <p>
-                <b>REACT</b> target responds 80/443 - Apache/2.4.49
-              </p>
-              <p>
-                <b>TOOL</b> nmap -sV -p 80,443 - 12 vulns
-              </p>
-              <p>
-                <b>ATTACK</b> CVE-2021-41773 <em className="sev">CONFIRMED 3/3</em>
-              </p>
-              <p>
-                finding <em className="sev">[CRITICAL]</em> path traversal &rarr; /etc/passwd
-              </p>
-              <p>
-                report <em className="ok">&#10003; evidence + remediation exported</em>
-              </p>
-            </div>
+          <div className="hero-stat">
+            <span className="hero-stat-num">21</span>
+            <span className="hero-stat-lbl">Tools shipped</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-num">4+</span>
+            <span className="hero-stat-lbl">Certs verified</span>
           </div>
         </m.div>
       </div>

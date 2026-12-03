@@ -1,9 +1,14 @@
 import { m } from "framer-motion";
 import { itemVariants } from "../animations/variants";
 import SectionHeader from "./SectionHeader";
+import { profileImg } from "../assets";
 import { about } from "../data/portfolioData";
 
-/** Profile section: field of specialization, intro copy, and career objective from `about`. */
+/**
+ * Profile section: field of specialization, intro copy, and career objective
+ * from `about`. Revision 2 (specs/001-hero-redesign) hosts the portrait that
+ * moved out of the hero: FR-07 portrait + availability badge (DEC-05).
+ */
 const AboutSection = () => {
   return (
     <m.section
@@ -25,6 +30,19 @@ const AboutSection = () => {
             <h3 className="career-objective-title">Career Objective</h3>
             <p>{about.careerObjective}</p>
           </div>
+        </div>
+        {/* FR-07: portrait photo + availability badge relocated from the hero (DEC-05) */}
+        <div className="about-photo-wrap">
+          <img
+            src={profileImg}
+            alt="Philopater Shenouda (PhilopaterSh) - Junior Penetration Tester"
+            className="about-photo"
+            width="900"
+            height="1260"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="status-badge">Available for Work</div>
         </div>
       </div>
     </m.section>

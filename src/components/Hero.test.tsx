@@ -4,9 +4,9 @@ import { MemoryRouter } from "react-router-dom";
 import Hero from "./Hero";
 
 /**
- * Evidence markers for goldfish converge (specs/001-hero-redesign):
+ * Evidence markers for goldfish converge (specs/001-hero-redesign rev 2):
  * FR-01 lockup, FR-02 kicker, FR-03 positioning, FR-04 dual CTA,
- * FR-05 stats, FR-06 panel, SEC-02 local CV asset.
+ * FR-05 stats, FR-06 full-bleed studio backdrop, SEC-02 local CV asset.
  * NFR-01 responsive markup, NFR-02 zero-dep font link, NFR-03 reduced
  * motion untouched, NFR-04 gate chain green, SEC-01 no external endpoints.
  */
@@ -60,17 +60,21 @@ describe("Hero - hero redesign contract", () => {
     expect(screen.getByText("4+")).toBeTruthy();
   });
 
-  it("FR-06: renders the CSS-only live-session panel", () => {
+  it("FR-06: renders the full-bleed studio backdrop as a decorative layer", () => {
     renderHero();
-    const panel = document.querySelector(".hero-live-panel");
-    expect(panel).toBeTruthy();
-    expect(panel?.querySelector(".hero-panel-body")?.textContent).toContain("CVE-2021-41773");
+    const backdrop = document.querySelector(".hero-backdrop");
+    expect(backdrop).toBeTruthy();
+    const img = backdrop?.querySelector("img");
+    expect(img?.getAttribute("src")).toContain("hero-backdrop");
+    expect(img?.getAttribute("alt")).toBe("");
+    expect(backdrop?.querySelector(".hero-scrim")).toBeTruthy();
+    expect(document.querySelector(".hero-live-panel")).toBeNull();
   });
 
-  it("NFR-03: the panel is static - aria-hidden, no live region, no motion props", () => {
+  it("NFR-03: the backdrop is static - aria-hidden, no live region, no motion props", () => {
     renderHero();
-    const panel = document.querySelector(".hero-live-panel");
-    expect(panel?.getAttribute("aria-hidden")).toBe("true");
+    const backdrop = document.querySelector(".hero-backdrop");
+    expect(backdrop?.getAttribute("aria-hidden")).toBe("true");
     expect(document.querySelector("[aria-live]")).toBeNull();
   });
 
